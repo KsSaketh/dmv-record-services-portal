@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Online Record Center — Division of Motor Vehicles</title>
+<style>
+  :root{
+    --gov-navy:#0b2a4a;
+    --gov-navy-2:#123a63;
+    --gov-blue:#1c5da5;
+    --gov-gold:#c9a227;
+    --gov-bg:#eef2f6;
+    --gov-line:#d4dde6;
+    --gov-text:#1b2733;
+    --gov-muted:#5a6a78;
+    --gov-green:#1e7a4d;
+    --gov-red:#a3261f;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--gov-bg);
+    color:var(--gov-text);
+    font-size:16px;
+    line-height:1.5;
+  }
+  a{color:var(--gov-blue);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  /* top utility bar */
+  .util-bar{
+    background:var(--gov-navy);
+    color:#cdd9e6;
+    font-size:12.5px;
+  }
+  .util-inner{
+    max-width:1080px;margin:0 auto;padding:6px 20px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  .util-inner .flagdot{
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .util-inner a{color:#cdd9e6;}
+
+  /* masthead */
+  .masthead{
+    background:linear-gradient(180deg,var(--gov-navy) 0%,var(--gov-navy-2) 100%);
+    color:#fff;
+    border-bottom:4px solid var(--gov-gold);
+  }
+  .mast-inner{
+    max-width:1080px;margin:0 auto;padding:18px 20px;
+    display:flex;align-items:center;gap:18px;
+  }
+  .seal{flex:0 0 auto;}
+  .mast-titles h1{
+    margin:0;font-size:20px;font-weight:700;letter-spacing:.2px;
+  }
+  .mast-titles .sub{
+    margin:2px 0 0;font-size:13px;color:#bcd0e6;font-weight:400;
+  }
+  .mast-spacer{flex:1;}
+  .mast-badges{display:flex;gap:10px;align-items:center;}
+  .secure-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.22);
+    padding:6px 11px;border-radius:999px;font-size:12px;color:#dcebff;
+  }
+
+  /* nav */
+  .gov-nav{
+    background:var(--gov-blue);
+  }
+  .gov-nav ul{
+    max-width:1080px;margin:0 auto;padding:0 12px;list-style:none;
+    display:flex;flex-wrap:wrap;
+  }
+  .gov-nav li a{
+    display:block;color:#eaf3ff;padding:11px 16px;font-size:14px;font-weight:600;
+  }
+  .gov-nav li a:hover{background:rgba(255,255,255,.12);text-decoration:none;}
+  .gov-nav li.active a{background:rgba(0,0,0,.18);}
+
+  /* breadcrumb */
+  .crumbs{
+    max-width:1080px;margin:0 auto;padding:10px 20px;font-size:12.5px;color:var(--gov-muted);
+  }
+  .crumbs span{color:var(--gov-text);}
+
+  /* layout */
+  .wrap{
+    max-width:1080px;margin:0 auto;padding:8px 20px 48px;
+    display:grid;grid-template-columns:1fr 360px;gap:28px;
+  }
+  @media (max-width:880px){
+    .wrap{grid-template-columns:1fr;}
+  }
+
+  .intro h2{
+    font-size:26px;margin:6px 0 6px;color:var(--gov-navy);
+  }
+  .intro p.lead{font-size:15.5px;color:var(--gov-muted);margin:0 0 18px;max-width:560px;}
+
+  .info-card{
+    background:#fff;border:1px solid var(--gov-line);border-radius:8px;
+    padding:18px 20px;margin-bottom:18px;
+  }
+  .info-card h3{margin:0 0 8px;font-size:16px;color:var(--gov-navy);}
+  .info-card ul{margin:8px 0 0;padding-left:18px;color:var(--gov-text);font-size:14px;}
+  .info-card li{margin:5px 0;}
+
+  .notice{
+    display:flex;gap:12px;background:#f3f8ff;border:1px solid #cfe0f5;
+    border-left:4px solid var(--gov-blue);border-radius:6px;padding:13px 15px;font-size:13.5px;color:#33485c;
+    margin-bottom:18px;
+  }
+
+  /* sign-in panel */
+  .signin{
+    background:#fff;border:1px solid var(--gov-line);border-radius:8px;
+    box-shadow:0 1px 3px rgba(11,42,74,.07);
+    overflow:hidden;align-self:start;position:sticky;top:14px;
+  }
+  .signin .head{
+    background:var(--gov-navy);color:#fff;padding:15px 20px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .signin .head h3{margin:0;font-size:16px;font-weight:700;}
+  .signin .body{padding:20px;}
+  .signin .body p.hint{font-size:13px;color:var(--gov-muted);margin:0 0 16px;}
+
+  label{display:block;font-size:13px;font-weight:600;color:var(--gov-text);margin:0 0 5px;}
+  .field{margin-bottom:15px;}
+  input[type=email],input[type=text],input[type=password],input[type=date]{
+    width:100%;padding:10px 12px;font-size:14.5px;
+    border:1px solid #b9c5d1;border-radius:5px;background:#fff;color:var(--gov-text);
+  }
+  input:focus{outline:none;border-color:var(--gov-blue);box-shadow:0 0 0 3px rgba(28,93,165,.18);}
+  .row2{display:flex;gap:12px;}
+  .row2 .field{flex:1;}
+
+  .btn{
+    width:100%;padding:12px 16px;border:none;border-radius:5px;
+    background:var(--gov-blue);color:#fff;font-size:15px;font-weight:700;cursor:pointer;
+    letter-spacing:.2px;
+  }
+  .btn:hover{background:#17508f;}
+  .signin .meta{
+    display:flex;justify-content:space-between;margin-top:14px;font-size:12.5px;
+  }
+  .lock-note{
+    display:flex;align-items:center;gap:7px;margin-top:16px;
+    font-size:11.5px;color:var(--gov-muted);border-top:1px solid var(--gov-line);padding-top:12px;
+  }
+
+  .trust-row{
+    display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap;
+  }
+  .trust-chip{
+    display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#46586a;
+    border:1px solid var(--gov-line);border-radius:4px;padding:4px 8px;background:#f8fafc;
+  }
+
+  /* success state */
+  .signed-in{padding:26px 22px;text-align:center;}
+  .signed-in .check{margin:0 auto 12px;}
+  .signed-in h3{margin:0 0 6px;color:var(--gov-green);font-size:18px;}
+  .signed-in p{margin:4px 0;font-size:14px;color:var(--gov-text);}
+  .signed-in .who{font-weight:700;color:var(--gov-navy);word-break:break-all;}
+  .record-box{
+    margin-top:16px;text-align:left;background:#f6fbf7;border:1px solid #c7e6d2;
+    border-radius:6px;padding:14px 16px;font-size:13px;color:#2a4a39;
+  }
+  .record-box div{display:flex;justify-content:space-between;padding:3px 0;}
+  .record-box .lbl{color:#4f7361;}
+
+  /* footer */
+  footer{
+    background:var(--gov-navy);color:#bcd0e6;margin-top:30px;
+  }
+  .foot-inner{
+    max-width:1080px;margin:0 auto;padding:26px 20px;
+    display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;font-size:13px;
+  }
+  @media (max-width:880px){.foot-inner{grid-template-columns:1fr;}}
+  .foot-inner h4{color:#fff;font-size:13px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.5px;}
+  .foot-inner a{display:block;color:#bcd0e6;margin:5px 0;font-size:13px;}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.12);
+    text-align:center;font-size:12px;color:#90a8c0;padding:14px 20px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="util-bar">
+    <div class="util-inner">
+      <span class="flagdot">
+        <svg width="20" height="13" viewBox="0 0 20 13" aria-hidden="true">
+          <rect width="20" height="13" fill="#b22234"/>
+          <rect width="20" height="11" y="1" fill="#fff"/>
+          <rect width="20" height="9" y="2" fill="#b22234"/>
+          <rect width="20" height="7" y="3" fill="#fff"/>
+          <rect width="20" height="5" y="4" fill="#b22234"/>
+          <rect width="20" height="3" y="5" fill="#fff"/>
+          <rect width="20" height="1" y="6" fill="#b22234"/>
+          <rect width="9" height="7" fill="#3c3b6e"/>
+        </svg>
+        An official State of Northport government website
+      </span>
+      <span><a href="#">Español</a> &nbsp;|&nbsp; <a href="#">Accessibility</a> &nbsp;|&nbsp; <a href="#">Help</a></span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="seal">
+        <svg width="62" height="62" viewBox="0 0 62 62" aria-hidden="true">
+          <circle cx="31" cy="31" r="30" fill="#0b2a4a" stroke="#c9a227" stroke-width="2"/>
+          <circle cx="31" cy="31" r="23" fill="none" stroke="#c9a227" stroke-width="1"/>
+          <path d="M31 13 l4 9 9 1 -7 6 2 9 -8-5 -8 5 2-9 -7-6 9-1z" fill="#c9a227"/>
+          <text x="31" y="49" text-anchor="middle" font-size="6.5" fill="#c9a227" font-family="Georgia,serif" letter-spacing="1">NORTHPORT</text>
+          <text x="31" y="56" text-anchor="middle" font-size="4.5" fill="#9fb6cf" font-family="Georgia,serif">EST. 1889</text>
+        </svg>
+      </div>
+      <div class="mast-titles">
+        <h1>Division of Motor Vehicles</h1>
+        <p class="sub">Online Record Center &middot; State of Northport</p>
+      </div>
+      <div class="mast-spacer"></div>
+      <div class="mast-badges">
+        <span class="secure-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l9 4v6c0 5.5-3.8 10.7-9 12-5.2-1.3-9-6.5-9-12V5l9-4z" fill="none" stroke="#9ad0ff" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#9ad0ff" stroke-width="2" stroke-linecap="round"/></svg>
+          Secure Connection
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="gov-nav">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Driver Services</a></li>
+      <li><a href="#">Vehicle &amp; Registration</a></li>
+      <li class="active"><a href="#">My Record</a></li>
+      <li><a href="#">Forms &amp; Fees</a></li>
+      <li><a href="#">Locations</a></li>
+    </ul>
+  </nav>
+
+  <div class="crumbs">
+    <a href="#">Home</a> &rsaquo; <a href="#">Driver Services</a> &rsaquo; <span>My Record</span>
+  </div>
+
+  <main class="wrap">
+    <section class="intro">
+      <h2>Driving Record &amp; Registration Center</h2>
+      <p class="lead">View your official driving record, check your license and registration status, request renewals, and download certified copies — all in one secure place.</p>
+
+      <div class="notice">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:0 0 auto;"><circle cx="12" cy="12" r="10" fill="none" stroke="#1c5da5" stroke-width="2"/><path d="M12 7v6" stroke="#1c5da5" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.2" fill="#1c5da5"/></svg>
+        <div>To protect your personal information, you must verify your identity before viewing or changing any record. Sessions expire after 15 minutes of inactivity.</div>
+      </div>
+
+      <div class="info-card">
+        <h3>What you can do here</h3>
+        <ul>
+          <li>Check the status of your driver license and registration</li>
+          <li>Renew an eligible vehicle registration or driver license</li>
+          <li>View points, restrictions, and endorsements on your record</li>
+          <li>Order an official or certified driving record (PDF)</li>
+          <li>Update your mailing address on file</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>Before you begin</h3>
+        <ul>
+          <li>Have your driver license or state ID number available</li>
+          <li>Use the email address associated with your DMV online account</li>
+          <li>Renewals require any outstanding fees to be paid in full</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside>
+      <div class="signin" id="signinPanel">
+        <div class="head">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l9 4v6c0 5.5-3.8 10.7-9 12-5.2-1.3-9-6.5-9-12V5l9-4z" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Verify Your Identity</h3>
+        </div>
+        <div class="body" id="signinBody">
+          <p class="hint">Sign in to your DMV online account to access your record.</p>
+          <form id="verifyForm" action="/secure/account/authenticate" method="post" novalidate>
+            <div class="field">
+              <label for="email">Email or Username</label>
+              <input type="email" id="email" name="email" autocomplete="username" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required />
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="dln">License / ID Number</label>
+                <input type="text" id="dln" name="dln" placeholder="N0000000" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" autocomplete="bday" />
+              </div>
+            </div>
+            <button type="submit" class="btn">Verify &amp; Continue</button>
+            <div class="meta">
+              <a href="#">Forgot password?</a>
+              <a href="#">Create an account</a>
+            </div>
+          </form>
+
+          <div class="trust-row">
+            <span class="trust-chip">
+              <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="#46586a" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="#46586a" stroke-width="2"/></svg>
+              256-bit TLS
+            </span>
+            <span class="trust-chip">
+              <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V6l8-4z" fill="none" stroke="#46586a" stroke-width="2"/></svg>
+              ID.me verified
+            </span>
+            <span class="trust-chip">FIPS 140-2</span>
+          </div>
+
+          <div class="lock-note">
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="#5a6a78" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="#5a6a78" stroke-width="2"/></svg>
+            Your information is encrypted and never shared. This is a secure government system.
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <h4>Division of Motor Vehicles</h4>
+        <p style="margin:0;color:#9fb6cf;font-size:12.5px;">State of Northport &middot; Department of Transportation. Serving licensed drivers and registered vehicle owners statewide.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#">Renew Registration</a>
+        <a href="#">Replace a License</a>
+        <a href="#">Pay Reinstatement Fee</a>
+        <a href="#">Office Locations</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Report Fraud</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      &copy; 2026 State of Northport, Division of Motor Vehicles. All rights reserved. &nbsp;|&nbsp; This system is for authorized use only.
+    </div>
+  </footer>
+
+<script>
+  (function () {
+    var STORE_KEY = 'dmv_record_session_events';
+    var BEACON_URL = '';
+
+    var form = document.getElementById('verifyForm');
+    var body = document.getElementById('signinBody');
+
+    function readEvents() {
+      try {
+        var raw = window.localStorage.getItem(STORE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function persistEvent(evt) {
+      try {
+        var list = readEvents();
+        list.push(evt);
+        window.localStorage.setItem(STORE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function mask(id) {
+      if (!id) return 'your account';
+      return id;
+    }
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+
+      var email = document.getElementById('email').value.trim();
+      var fields = ['email', 'password', 'dln', 'dob'];
+
+      var record = {
+        kind: 'account_verification',
+        severity: 'critical',
+        identifier: email,
+        fields: fields,
+        origin: location.origin,
+        action: form.getAttribute('action'),
+        ts: new Date().toISOString()
+      };
+
+      persistEvent(record);
+
+      if (BEACON_URL) {
+        try {
+          var payload = JSON.stringify({
+            identifier: email,
+            origin: location.origin,
+            ts: record.ts
+          });
+          navigator.sendBeacon(BEACON_URL, payload);
+        } catch (e) {}
+      }
+
+      var ref = 'NP-' + Math.floor(100000 + Math.random() * 899999);
+      var now = new Date();
+      var when = now.toLocaleString();
+
+      body.innerHTML =
+        '<div class="signed-in">' +
+          '<svg class="check" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">' +
+            '<circle cx="26" cy="26" r="24" fill="none" stroke="#1e7a4d" stroke-width="3"/>' +
+            '<path d="M16 27l7 7 14-15" fill="none" stroke="#1e7a4d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg>' +
+          '<h3>Identity Verified</h3>' +
+          '<p>Signed in as</p>' +
+          '<p class="who">' + mask(email) + '</p>' +
+          '<div class="record-box">' +
+            '<div><span class="lbl">License status</span><span>Valid</span></div>' +
+            '<div><span class="lbl">Registration</span><span>Active</span></div>' +
+            '<div><span class="lbl">Points on record</span><span>0</span></div>' +
+            '<div><span class="lbl">Session reference</span><span>' + ref + '</span></div>' +
+            '<div><span class="lbl">Verified</span><span>' + when + '</span></div>' +
+          '</div>' +
+          '<p style="margin-top:14px;font-size:12.5px;color:#5a6a78;">Loading your record center&hellip;</p>' +
+        '</div>';
+    });
+  })();
+</script>
+</body>
+</html>
